@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Swarm (working title)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Red glow at the screen edges when health is low -->
+  <div id="lowhp"></div>
+
+  <!-- Top-left stats -->
+  <div id="hud" class="hidden">
+    <div class="stat big"><span class="label">Kliks</span><span id="hud-kliks">0</span></div>
+    <div class="stat"><span class="label">Wave</span><span id="hud-wave">0</span></div>
+    <div class="stat"><span class="label">Scrap</span><span id="hud-scrap">0</span></div>
+    <div class="stat"><span class="label">Time</span><span id="hud-time">0:00</span></div>
+  </div>
+
+  <!-- Combo meter (top-right) -->
+  <div id="combo" class="hidden">
+    <span id="combo-mult">x1</span>
+    <div id="combo-bar"><div id="combo-fill"></div></div>
+  </div>
+
+  <!-- Next goal (top-centre) -->
+  <div id="goal" class="hidden">
+    <span id="goal-text"></span>
+    <div id="goal-bar"><div id="goal-fill"></div></div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="popups"></div>
+  <div id="crosshair" class="hidden"></div>
+  <div id="lock-hint" class="hidden">Click to control the swarm</div>
+
+  <!-- Health bar and heal button (bottom-centre) -->
+  <div id="health" class="hidden">
+    <div id="hp-bar">
+      <div id="hp-fill"></div>
+      <span id="hp-text">HP 100 / 100</span>
+      <span id="hp-regen" class="hidden">+</span>
+    </div>
+    <button id="heal-btn" type="button"><span class="key">H</span>HEAL <small>50 Kliks</small></button>
+  </div>
+
+  <!-- Controls -->
+  <div id="shape-bar" class="hidden"></div>
+  <div id="joystick"><div id="joystick-knob"></div></div>
+  <button id="jump-btn" class="touch-btn" type="button">JUMP</button>
+  <button id="strike-btn" class="touch-btn" type="button">STRIKE</button>
+
+  <!-- Start screen -->
+  <div id="start" class="overlay">
+    <div class="panel">
+      <h1 id="title">Swarm</h1>
+      <p class="sub">Command thousands of Kliks. Smash the Sweep.</p>
+      <div class="controls">
+        <div><b>Computer:</b> WASD move · Mouse look · Click strike · 1–5 shapes · Space jump · H heal · Wheel or I/O zoom · Tab frees the mouse</div>
+        <div><b>Phone:</b> Left stick move · Drag right side to look · Pinch to zoom · Tap the buttons</div>
+      </div>
+      <button id="play-btn" class="big-btn" type="button" disabled>LOADING…</button>
+    </div>
+  </div>
+
+  <!-- End-of-run summary -->
+  <div id="summary" class="overlay hidden">
+    <div class="panel">
+      <h1 id="summary-title">Run over</h1>
+      <div id="summary-stats"></div>
+      <button id="again-btn" class="big-btn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
